@@ -1328,8 +1328,8 @@ class Overlay(QWidget):
             if 'price_a' in data and 'price_b' in data:
                 price_levels = BoshenAlgorithms.calculate_levels(data['price_a'], data['price_b'])
 
-            # 三线、六线、八线沿用重点线样式；开门线占第 0 项。
-            highlight_indices = [3, 6, 8]
+            # 三线、六线、八线沿用重点线样式；一线占第 0 项。
+            highlight_indices = [2, 5, 7]
             
             for i, (ratio, y_pos) in enumerate(levels):
                 y = int(y_pos)

@@ -122,13 +122,13 @@ class StrategyManager:
         range_span = abs(price_b - price_a)
         
         # Boshen line names share the same ordering as the configured ratios.
-        # Opening/closing lines bracket the eight numbered target lines.
+        # The official measurement contains the eight numbered target lines only.
         # 3: Key Reversal 1
         # 6: Key Reversal 2
         # 8: Final Reversal
         line_names = [
-            "开门线", "1线", "2线 (常见回调)", "3线 (回调概率85%+)",
-            "4线", "5线 (常见回调)", "6线", "7线", "8线", "关门线"
+            "1线", "2线 (常见回调)", "3线 (回调概率85%+)", "4线",
+            "5线 (常见回调)", "6线", "7线", "8线"
         ]
         
         nearest_line_idx = -1
@@ -166,9 +166,9 @@ class StrategyManager:
         advice = ""
         
         # --- Logic: Reversal Zones ---
-        # Line 3 (i=3), Line 6 (i=6), Line 8 (i=8); i=0 is the opening line.
+        # Line 3 (i=2), Line 6 (i=5), Line 8 (i=7); i=0 is Line 1.
         is_reversal_zone = False
-        if nearest_line_idx in [3, 6, 8]:
+        if nearest_line_idx in [2, 5, 7]:
              if min_dist <= tolerance:
                  is_reversal_zone = True
                  advice += f"⚠️【警惕翻转】价格触及 {nearest_line_name}！\n这是波神法则的标准回调/反弹位。\n"

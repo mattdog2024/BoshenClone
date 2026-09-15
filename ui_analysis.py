@@ -154,9 +154,9 @@ class AnalysisDialog(QDialog):
             "ratios", BoshenAlgorithms.DEFAULT_RATIOS
         )
         
-        # User requested Key Lines only: 3, 5, 6, 7, 8
-        # 开门线位于索引 0，因此 3、5、6、7、8 线对应以下索引。
-        KEY_LINE_INDICES = [3, 5, 6, 7, 8]
+        # User requested Key Lines only: 3, 5, 6, 7, 8.
+        # 一线位于索引 0，因此 3、5、6、7、8 线对应以下索引。
+        KEY_LINE_INDICES = [2, 4, 5, 6, 7]
 
         def get_line_index(r):
             try:
