@@ -14,20 +14,20 @@ from algorithms import BoshenAlgorithms
 
 
 class OfficialEightLineRegressionTest(unittest.TestCase):
-    """Protect the ratios verified against the official reference screenshot."""
+    """Protect the ratios extracted from the official C8Line constant table."""
 
-    OFFICIAL_RATIOS = [1.784, 2.351, 3.027, 3.459, 3.865, 4.622, 5.135, 5.865]
-    # The screenshot has A=10488 and B=10400.  Values below are the official
-    # eight-line positions calculated from that same A/B reference pair.
+    OFFICIAL_RATIOS = [1.83, 2.40, 3.10, 3.50, 3.97, 4.70, 5.25, 6.00]
+    # The repeated comparison screenshot has A=10488.1 and B=10394.0.
+    # Values below are the official C8Line positions for that exact A/B pair.
     REFERENCE_PRICES = [
-        10331.008,
-        10281.112,
-        10221.624,
-        10183.608,
-        10147.880,
-        10081.264,
-        10036.120,
-        9971.880,
+        10315.897,
+        10262.260,
+        10196.390,
+        10158.750,
+        10114.523,
+        10045.830,
+        9994.075,
+        9923.500,
     ]
 
     def setUp(self) -> None:
@@ -38,7 +38,7 @@ class OfficialEightLineRegressionTest(unittest.TestCase):
         self.assertEqual(BoshenAlgorithms.DEFAULT_RATIOS, self.OFFICIAL_RATIOS)
 
     def test_reference_a_b_pair_produces_official_eight_positions(self) -> None:
-        levels = BoshenAlgorithms.calculate_levels(10488.0, 10400.0)
+        levels = BoshenAlgorithms.calculate_levels(10488.1, 10394.0)
         self.assertEqual([ratio for ratio, _ in levels], self.OFFICIAL_RATIOS)
         self.assertEqual(len(levels), 8)
         for (_, actual), expected in zip(levels, self.REFERENCE_PRICES):
