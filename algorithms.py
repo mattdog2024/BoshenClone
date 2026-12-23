@@ -1,5 +1,9 @@
+import copy
 import json
+import math
 import os
+import sys
+import warnings
 
 class BoshenAlgorithms:
     """
@@ -17,21 +21,39 @@ class BoshenAlgorithms:
 
     @staticmethod
     def get_config():
-        if BoshenAlgorithms._config_cache:
-            return BoshenAlgorithms._config_cache
-            
-        default_config = {
-            "ratios": BoshenAlgorithms.DEFAULT_RATIOS
-        }
-        
+        """Load once; set _config_cache to None to explicitly reload."""
+        if BoshenAlgorithms._config_cache is not None:
+            return copy.deepcopy(BoshenAlgorithms._config_cache)
+
+        config = {"ratios": list(BoshenAlgorithms.DEFAULT_RATIOS)}
+        if getattr(sys, "frozen", False):
+            config_dir = getattr(sys, "_MEIPASS", os.path.dirname(sys.executable))
+        else:
+            config_dir = os.path.dirname(os.path.abspath(__file__))
+        config_path = os.path.join(config_dir, "config.json")
+
         try:
-            if os.path.exists("config.json"):
-                with open("config.json", "r") as f:
-                    return json.load(f)
-        except Exception as e:
-            print(f"Error loading config: {e}")
-            
-        return default_config
+            with open(config_path, "r", encoding="utf-8-sig") as f:
+                loaded = json.load(f)
+            if not isinstance(loaded, dict):
+                raise ValueError("configuration must be a JSON object")
+            ratios = loaded.get("ratios")
+            if (not isinstance(ratios, list) or len(ratios) != 8
+                    or any(isinstance(r, bool) or not isinstance(r, (int, float))
+                           or not math.isfinite(r) for r in ratios)):
+                raise ValueError("ratios must contain exactly 8 finite numbers (not bool)")
+            config = loaded
+        except FileNotFoundError:
+            pass
+        except (OSError, ValueError, TypeError, OverflowError) as e:
+            warnings.warn(
+                f"Invalid config at {config_path}: {e}; using built-in official defaults.",
+                RuntimeWarning,
+                stacklevel=2,
+            )
+
+        BoshenAlgorithms._config_cache = config
+        return copy.deepcopy(config)
 
     @staticmethod
     def calculate_levels(start_price, end_price):
